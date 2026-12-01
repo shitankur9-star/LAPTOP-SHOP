@@ -179,19 +179,21 @@ export const SOCIAL_LINKS = [
   { name: 'LinkedIn', href: 'https://linkedin.com', icon: 'linkedin' },
 ] as const;
 
+
 export const COMPANY_INFO = {
   name: "ANKUR'S LAPTOP SHOWROOM",
   tagline: 'Discover Power. Experience Innovation.',
   description:
-    'Premier destination for bespoke gaming workstations, enterprise portables, and aerospace-engineered mobile computation systems. Built strictly for the elite enthusiast.',
-  address: 'Titanium Arcade, 4th Floor, Tech Boulevard',
-  addressSub: 'Silicon Corridor, Bengaluru 560103',
-  phone: '+91 98450 78210',
-  email: 'concierge@ankurslaptopshowroom.com',
+    'Your destination for laptops, gaming machines, business workstations, and computing accessories.',
+  address: 'Disari Club',
+  addressSub: 'Cooch Behar, West Bengal, India',
+  phone: '', 
+  email: 'ankurshit577@gmail.com',
   hours: 'Mon - Sun: 10:00 AM - 09:30 PM IST',
-  gstNumber: '29AAAAA0000A1Z5',
-  cin: 'U74999KA2025PTC123456',
+  gstNumber: '',
+  cin: '',
 } as const;
+
 
 export const ANIMATION_DURATIONS = {
   fast: 150,
