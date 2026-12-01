@@ -17,14 +17,14 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
     return (
       <div className={classNames(fullWidth ? 'w-full' : '', className)}>
         {label && (
-          <label htmlFor={inputId} className="block text-body-sm font-medium text-text-secondary mb-2">
+          <label htmlFor={inputId} className="label">
             {label}
-            {props.required && <span className="text-red-500 ml-1" aria-hidden="true">*</span>}
+            {props.required && <span className="text-error ml-1" aria-hidden="true">*</span>}
           </label>
         )}
         <div className="relative">
           {leftIcon && (
-            <div className="absolute left-3 top-1/2 -translate-y-1/2 text-text-muted pointer-events-none">
+            <div className="absolute left-3 top-1/2 -translate-y-1/2 text-outline pointer-events-none">
               {leftIcon}
             </div>
           )}
@@ -32,30 +32,30 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
             ref={ref}
             id={inputId}
             className={classNames(
-              'w-full px-4 py-3 bg-background-tertiary border rounded-xl text-text-primary placeholder-text-muted transition-all duration-300 focus:outline-none',
+              'w-full px-4 py-2.5 bg-surface-container-lowest border rounded-lg font-telemetry-data text-[13px] text-on-surface placeholder:text-outline transition-all duration-200 focus:outline-none',
               leftIcon ? 'pl-10' : '',
               rightIcon ? 'pr-10' : '',
               error
-                ? 'border-red-500 focus:border-red-500 focus:ring-2 focus:ring-red-500/20'
-                : 'border-border-light focus:border-primary-500 focus:ring-2 focus:ring-primary-500/20 focus:bg-background-card'
+                ? 'border-error focus:border-error focus:ring-1 focus:ring-error/40'
+                : 'border-outline-variant/50 focus:border-primary-container focus:ring-1 focus:ring-primary-container/30'
             )}
             aria-invalid={error ? 'true' : 'false'}
             aria-describedby={error ? `${inputId}-error` : helperText ? `${inputId}-helper` : undefined}
             {...props}
           />
           {rightIcon && (
-            <div className="absolute right-3 top-1/2 -translate-y-1/2 text-text-muted pointer-events-none">
+            <div className="absolute right-3 top-1/2 -translate-y-1/2 text-outline pointer-events-none">
               {rightIcon}
             </div>
           )}
         </div>
         {error && (
-          <p id={`${inputId}-error`} className="mt-1.5 text-body-sm text-red-500" role="alert">
+          <p id={`${inputId}-error`} className="mt-1.5 text-body-sm text-error" role="alert">
             {error}
           </p>
         )}
         {helperText && !error && (
-          <p id={`${inputId}-helper`} className="mt-1.5 text-body-sm text-text-muted">
+          <p id={`${inputId}-helper`} className="mt-1.5 text-body-sm text-outline">
             {helperText}
           </p>
         )}
@@ -80,31 +80,31 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
     return (
       <div className={classNames(fullWidth ? 'w-full' : '', className)}>
         {label && (
-          <label htmlFor={textareaId} className="block text-body-sm font-medium text-text-secondary mb-2">
+          <label htmlFor={textareaId} className="label">
             {label}
-            {props.required && <span className="text-red-500 ml-1" aria-hidden="true">*</span>}
+            {props.required && <span className="text-error ml-1" aria-hidden="true">*</span>}
           </label>
         )}
         <textarea
           ref={ref}
           id={textareaId}
           className={classNames(
-            'w-full px-4 py-3 bg-background-tertiary border rounded-xl text-text-primary placeholder-text-muted transition-all duration-300 focus:outline-none resize-y min-h-[100px]',
+            'w-full px-4 py-2.5 bg-surface-container-lowest border rounded-lg font-telemetry-data text-[13px] text-on-surface placeholder:text-outline transition-all duration-200 focus:outline-none resize-y min-h-[100px]',
             error
-              ? 'border-red-500 focus:border-red-500 focus:ring-2 focus:ring-red-500/20'
-              : 'border-border-light focus:border-primary-500 focus:ring-2 focus:ring-primary-500/20 focus:bg-background-card'
+              ? 'border-error focus:border-error focus:ring-1 focus:ring-error/40'
+              : 'border-outline-variant/50 focus:border-primary-container focus:ring-1 focus:ring-primary-container/30'
           )}
           aria-invalid={error ? 'true' : 'false'}
           aria-describedby={error ? `${textareaId}-error` : helperText ? `${textareaId}-helper` : undefined}
           {...props}
         />
         {error && (
-          <p id={`${textareaId}-error`} className="mt-1.5 text-body-sm text-red-500" role="alert">
+          <p id={`${textareaId}-error`} className="mt-1.5 text-body-sm text-error" role="alert">
             {error}
           </p>
         )}
         {helperText && !error && (
-          <p id={`${textareaId}-helper`} className="mt-1.5 text-body-sm text-text-muted">
+          <p id={`${textareaId}-helper`} className="mt-1.5 text-body-sm text-outline">
             {helperText}
           </p>
         )}
@@ -131,19 +131,19 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(
     return (
       <div className={classNames(fullWidth ? 'w-full' : '', className)}>
         {label && (
-          <label htmlFor={selectId} className="block text-body-sm font-medium text-text-secondary mb-2">
+          <label htmlFor={selectId} className="label">
             {label}
-            {props.required && <span className="text-red-500 ml-1" aria-hidden="true">*</span>}
+            {props.required && <span className="text-error ml-1" aria-hidden="true">*</span>}
           </label>
         )}
         <select
           ref={ref}
           id={selectId}
           className={classNames(
-            'w-full px-4 py-3 bg-background-tertiary border rounded-xl text-text-primary appearance-none transition-all duration-300 focus:outline-none',
+            'w-full px-4 py-2.5 bg-surface-container-lowest border rounded-lg font-telemetry-data text-[13px] text-on-surface transition-all duration-200 focus:outline-none',
             error
-              ? 'border-red-500 focus:border-red-500 focus:ring-2 focus:ring-red-500/20'
-              : 'border-border-light focus:border-primary-500 focus:ring-2 focus:ring-primary-500/20 focus:bg-background-card'
+              ? 'border-error focus:border-error focus:ring-1 focus:ring-error/40'
+              : 'border-outline-variant/50 focus:border-primary-container focus:ring-1 focus:ring-primary-container/30'
           )}
           aria-invalid={error ? 'true' : 'false'}
           aria-describedby={error ? `${selectId}-error` : helperText ? `${selectId}-helper` : undefined}
@@ -151,18 +151,18 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(
         >
           {placeholder && <option value="" disabled>{placeholder}</option>}
           {options.map((option) => (
-            <option key={option.value} value={option.value}>
+            <option key={option.value} value={option.value} className="bg-surface-container-high">
               {option.label}
             </option>
           ))}
         </select>
         {error && (
-          <p id={`${selectId}-error`} className="mt-1.5 text-body-sm text-red-500" role="alert">
+          <p id={`${selectId}-error`} className="mt-1.5 text-body-sm text-error" role="alert">
             {error}
           </p>
         )}
         {helperText && !error && (
-          <p id={`${selectId}-helper`} className="mt-1.5 text-body-sm text-text-muted">
+          <p id={`${selectId}-helper`} className="mt-1.5 text-body-sm text-outline">
             {helperText}
           </p>
         )}

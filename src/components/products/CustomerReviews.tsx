@@ -1,5 +1,4 @@
 import React, { useState, useCallback } from 'react';
-import { motion } from 'framer-motion';
 import { Star, ChevronLeft, ChevronRight, Quote } from 'lucide-react';
 import { classNames } from '@/utils/formatters';
 import type { Testimonial } from '@/types/product';
@@ -20,26 +19,17 @@ export function CustomerReviews({ testimonials }: CustomerReviewsProps) {
   }, [testimonials.length]);
 
   return (
-    <div className="section-container py-16 lg:py-24">
-      <div className="text-center mb-16">
-        <motion.h2
-          className="font-display text-display-lg font-bold mb-4 text-text-primary"
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8 }}
-        >
-          CUSTOMER STORIES
-        </motion.h2>
-        <motion.p
-          className="text-body-lg text-text-secondary max-w-2xl mx-auto"
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8, delay: 0.2 }}
-        >
-          Hear from our satisfied customers who trusted us with their technology needs.
-        </motion.p>
+    <div className="section-container py-14 lg:py-20 border-t border-white/[0.06]">
+      <div className="text-center mb-12">
+        <span className="font-telemetry-badge text-[10px] text-secondary uppercase tracking-widest">
+          VERIFIED SHOWROOM LOGS
+        </span>
+        <h2 className="font-display text-headline-xl-mobile md:text-headline-xl font-bold mt-1 mb-3 text-primary">
+          Enthusiast Telemetry Reports
+        </h2>
+        <p className="font-body-lg text-on-surface-variant max-w-2xl mx-auto">
+          Feedback from creators, engineers, and esports competitors across India.
+        </p>
       </div>
 
       <div className="relative max-w-4xl mx-auto">
@@ -49,54 +39,54 @@ export function CustomerReviews({ testimonials }: CustomerReviewsProps) {
             style={{ transform: `translateX(-${currentIndex * 100}%)` }}
           >
             {testimonials.map((testimonial) => (
-              <div key={testimonial.id} className="w-full flex-shrink-0 px-4">
-                <motion.div
-                  className="glass p-8 lg:p-12 rounded-3xl border border-border text-center"
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                >
-                  <Quote className="w-12 h-12 text-primary-500/20 mx-auto mb-6" />
-                  <div className="flex justify-center gap-1 mb-6">
+              <div key={testimonial.id} className="w-full flex-shrink-0 px-2 sm:px-4">
+                <div className="bg-surface-container-low/80 backdrop-blur-xl p-8 lg:p-10 rounded-xl border border-white/[0.08] text-center">
+                  <Quote className="w-10 h-10 text-primary-container/25 mx-auto mb-5" />
+                  <div className="flex justify-center gap-1 mb-5">
                     {[...Array(5)].map((_, i) => (
                       <Star
                         key={i}
                         className={classNames(
-                          'w-6 h-6',
+                          'w-5 h-5',
                           i < testimonial.rating
-                            ? 'fill-yellow-400 text-yellow-400'
-                            : 'text-border'
+                            ? 'fill-primary-container text-primary-container'
+                            : 'text-outline-variant'
                         )}
                       />
                     ))}
                   </div>
-                  <h3 className="font-display text-heading-lg font-bold mb-3 text-text-primary">
+                  <h3 className="font-headline-md text-headline-md font-bold mb-3 text-primary">
                     {testimonial.title}
                   </h3>
-                  <p className="text-body-lg text-text-secondary mb-8 leading-relaxed max-w-2xl mx-auto">
-                    "{testimonial.comment}"
+                  <p className="font-body-lg text-on-surface-variant mb-7 leading-relaxed max-w-2xl mx-auto">
+                    &ldquo;{testimonial.comment}&rdquo;
                   </p>
-                  <div className="flex items-center justify-center gap-4">
+                  <div className="flex items-center justify-center gap-3.5">
                     <img
                       src={testimonial.avatar}
                       alt={testimonial.name}
-                      className="w-12 h-12 rounded-full border-2 border-primary-500/50"
+                      className="w-11 h-11 rounded-full border border-primary-container/50 object-cover"
                     />
                     <div className="text-left">
-                      <p className="font-medium text-text-primary">{testimonial.name}</p>
-                      <p className="text-body-sm text-text-muted">{testimonial.location}</p>
+                      <p className="font-headline-sm text-[14px] font-bold text-primary">
+                        {testimonial.name}
+                      </p>
+                      <p className="font-telemetry-badge text-[10px] text-outline">
+                        {testimonial.location}
+                      </p>
                     </div>
                   </div>
-                </motion.div>
+                </div>
               </div>
             ))}
           </div>
         </div>
 
-        <div className="flex justify-center gap-3 mt-8">
+        <div className="flex justify-center gap-3 mt-6">
           <button
+            type="button"
             onClick={prev}
-            className="p-3 rounded-full bg-background-tertiary border border-border text-text-secondary hover:text-text-primary hover:border-primary-500 hover:bg-primary-500/10 transition-all"
+            className="p-2.5 rounded-full bg-surface-container-low border border-white/[0.08] text-on-surface-variant hover:text-primary hover:border-primary-container/50 transition-all"
             aria-label="Previous testimonial"
           >
             <ChevronLeft className="w-5 h-5" />
@@ -104,21 +94,21 @@ export function CustomerReviews({ testimonials }: CustomerReviewsProps) {
           <div className="flex items-center gap-2">
             {testimonials.map((_, i) => (
               <button
+                type="button"
                 key={i}
                 onClick={() => setCurrentIndex(i)}
                 className={classNames(
-                  'w-2 h-2 rounded-full transition-all',
-                  i === currentIndex
-                    ? 'bg-primary-500 w-6'
-                    : 'bg-border hover:bg-text-muted'
+                  'h-2 rounded-full transition-all',
+                  i === currentIndex ? 'bg-primary-container w-6' : 'bg-surface-container-highest w-2'
                 )}
                 aria-label={`Go to testimonial ${i + 1}`}
               />
             ))}
           </div>
           <button
+            type="button"
             onClick={next}
-            className="p-3 rounded-full bg-background-tertiary border border-border text-text-secondary hover:text-text-primary hover:border-primary-500 hover:bg-primary-500/10 transition-all"
+            className="p-2.5 rounded-full bg-surface-container-low border border-white/[0.08] text-on-surface-variant hover:text-primary hover:border-primary-container/50 transition-all"
             aria-label="Next testimonial"
           >
             <ChevronRight className="w-5 h-5" />

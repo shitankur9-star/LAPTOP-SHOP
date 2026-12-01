@@ -1,9 +1,71 @@
 export type ProductCategory = 'gaming' | 'business' | 'student' | 'creator' | 'ultrabook' | 'macbook';
 
-export type ProductBrand = 'ASUS' | 'HP' | 'Dell' | 'Lenovo' | 'Acer' | 'Apple' | 'MSI' | 'Razer' | 'Samsung' | 'LG';
+export type ProductBrand =
+  | 'ASUS'
+  | 'HP'
+  | 'Dell'
+  | 'Lenovo'
+  | 'Acer'
+  | 'Apple'
+  | 'MSI'
+  | 'Razer'
+  | 'Samsung'
+  | 'LG';
 
 export interface ProductSpecification {
   [key: string]: string;
+}
+
+export interface ProductTelemetry {
+  badge: string;
+  tierLabel: string;
+  releaseTag: string;
+  chassisLabel: string;
+  chassisColorTag: string;
+  shortSpecs: string;
+  emiText: string;
+  accentTheme: 'cyan' | 'violet' | 'tint';
+  cinebenchR23: number;
+  cinebenchDelta: string;
+  cinebenchSub: string;
+  timeSpyGpu: number;
+  gpuTgpBadge: string;
+  timeSpySub: string;
+  cpuTitle: string;
+  cpuNode: string;
+  cpuClock: string;
+  thermalsDba: string;
+  thermalsBadge: string;
+  thermalsCooling: string;
+  panelTitle: string;
+  panelDetail: string;
+  panelSub: string;
+  refreshHz: string;
+  nitsText: string;
+  displaySub: string;
+  gamutTitle: string;
+  gamutSub: string;
+  ramTitle: string;
+  ramExpandable: string;
+  ramExpandableTone: 'cyan' | 'error' | 'tint';
+  ramSub: string;
+  storageTitle: string;
+  storageRead: string;
+  storageBay: string;
+  upgradabilityScore: string;
+  upgradabilityTier: string;
+  upgradabilitySub: string;
+  ports: { label: string; highlight?: boolean }[];
+  batteryTitle: string;
+  batteryCharge: string;
+  batteryLife: string;
+  weightTitle: string;
+  weightSub: string;
+  thermalPaste: string;
+  bloatwareStatus: string;
+  warrantyTitle: string;
+  warrantySub: string;
+  benchBay: string;
 }
 
 export interface Product {
@@ -29,6 +91,7 @@ export interface Product {
   tags: string[];
   isNew?: boolean;
   isFeatured?: boolean;
+  telemetry?: ProductTelemetry;
 }
 
 export interface CartItem {

@@ -8,7 +8,7 @@ export function ScrollProgress() {
     const handleScroll = () => {
       const scrollTop = window.scrollY;
       const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-      const scrollPercent = scrollTop / docHeight;
+      const scrollPercent = docHeight > 0 ? scrollTop / docHeight : 0;
       setProgress(scrollPercent);
     };
 
@@ -18,7 +18,7 @@ export function ScrollProgress() {
 
   return (
     <motion.div
-      className="fixed top-0 left-0 right-0 h-1 bg-background-tertiary z-50"
+      className="fixed top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-primary-container via-surface-tint to-secondary z-[60] pointer-events-none"
       style={{ transformOrigin: 'left center' }}
       animate={{ scaleX: progress }}
       transition={{ duration: 0.1, ease: 'linear' }}

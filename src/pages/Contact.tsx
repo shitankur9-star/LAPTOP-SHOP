@@ -1,16 +1,14 @@
 import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
-import { Mail, Phone, Globe, MessageCircle } from 'lucide-react';
-import { classNames } from '@/utils/formatters';
+import { motion } from 'framer-motion';
+import { Mail, Phone, MapPin, MessageSquare } from 'lucide-react';
 import { SectionContainer } from '@/components/common/Layout';
-import { SectionTitle } from '@/components/common/Layout';
-import { SectionSubtitle } from '@/components/common/Layout';
 import { Input, Textarea } from '@/components/common/Input';
 import { Button } from '@/components/common/Button';
-import { motion } from 'framer-motion';
 import { COMPANY_INFO } from '@/utils/constants';
+import { useToast } from '@/contexts/ToastContext';
 
 export function Contact() {
+  const { showToast } = useToast();
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -31,10 +29,12 @@ export function Contact() {
     const newErrors: Record<string, string> = {};
     if (!formData.name?.trim()) newErrors.name = 'Name is required';
     if (!formData.email?.trim()) newErrors.email = 'Email is required';
-    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) newErrors.email = 'Please enter a valid email';
+    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email))
+      newErrors.email = 'Please enter a valid email';
     if (!formData.subject?.trim()) newErrors.subject = 'Subject is required';
     if (!formData.message?.trim()) newErrors.message = 'Message is required';
-    else if (formData.message.length < 10) newErrors.message = 'Message must be at least 10 characters';
+    else if (formData.message.length < 10)
+      newErrors.message = 'Message must be at least 10 characters';
 
     setFormErrors(newErrors);
     return Object.keys(newErrors).length === 0;
@@ -44,38 +44,37 @@ export function Contact() {
     e.preventDefault();
     if (!validate()) return;
     setLoading(true);
-    await new Promise((resolve) => setTimeout(resolve, 1500));
+    await new Promise((resolve) => setTimeout(resolve, 600));
     setLoading(false);
     setSubmitted(true);
-    setTimeout(() => setSubmitted(false), 3000);
+    setFormData({ name: '', email: '', subject: '', message: '' });
+    showToast('Concierge Request Sent', 'Our Bengaluru showroom engineer will respond within 15 mins.');
   };
 
   return (
     <SectionContainer>
-      <div className="py-24">
+      <div className="py-12 lg:py-16">
         <div className="text-center mb-12">
+          <span className="font-telemetry-badge text-[10px] text-primary-container uppercase tracking-widest">
+            SHOWROOM CONCIERGE &amp; BENCH APPOINTMENTS
+          </span>
           <motion.h1
-            className="font-display text-display-lg font-bold mb-4"
-            initial={{ opacity: 0, y: 30 }}
+            className="font-display text-headline-xl-mobile md:text-headline-xl font-bold mt-2 mb-3 text-primary"
+            initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
+            transition={{ duration: 0.5 }}
           >
-            CONTACT US
+            Contact Silicon Showroom
           </motion.h1>
-          <motion.p
-            className="text-body-lg text-text-secondary"
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.2 }}
-          >
-            Have questions? Get in touch with our expert team.
-          </motion.p>
+          <p className="font-body-lg text-on-surface-variant max-w-2xl mx-auto">
+            Schedule a live thermal stress test, check warranty status, or consult with our hardware
+            architects.
+          </p>
         </div>
 
         <div className="grid lg:grid-cols-2 gap-8">
-          {/* Contact Form */}
-          <div>
-            <h2 className="text-heading-lg font-bold mb-6 text-text-primary">Send us a message</h2>
+          <div className="bg-surface-container-low/80 border border-white/[0.08] p-6 sm:p-8 rounded-xl">
+            <h2 className="font-headline-md font-bold mb-6 text-primary">Direct Concierge Dispatch</h2>
             <form onSubmit={handleSubmit} className="space-y-4">
               <Input
                 label="Full Name"
@@ -93,7 +92,7 @@ export function Contact() {
                 value={formData.email}
                 onChange={handleInputChange}
                 error={formErrors.email}
-                placeholder="you@example.com"
+                placeholder="technologist@quantum.io"
                 required
               />
               <Input
@@ -102,7 +101,7 @@ export function Contact() {
                 value={formData.subject}
                 onChange={handleInputChange}
                 error={formErrors.subject}
-                placeholder="Sales inquiry, Media, Support..."
+                placeholder="Bench test booking, custom RAM upgrade, warranty..."
                 required
               />
               <Textarea
@@ -111,99 +110,64 @@ export function Contact() {
                 value={formData.message}
                 onChange={handleInputChange}
                 error={formErrors.message}
-                placeholder="Tell us about your requirements..."
+                placeholder="Tell us which chassis or GPU tier you want to test..."
                 required
               />
-              <Button type="submit" className="w-full">
-                <Mail className="w-4 h-4 mr-2" />
-                Send Message
+              <Button type="submit" fullWidth isLoading={loading}>
+                <Mail className="w-4 h-4" />
+                Dispatch Inquiry
               </Button>
             </form>
 
             {submitted && (
-              <div className="mt-8 p-6 bg-background-card rounded-xl">
-                <p className="text-body text-text-secondary text-sm mb-2">
-                  Thank you! We've received your message and will get back to you within 24 hours.
+              <div className="mt-5 p-4 bg-primary-container/10 border border-primary-container/30 rounded-lg">
+                <p className="font-telemetry-data text-[12px] text-primary-container">
+                  Ticket logged. A Bengaluru showroom specialist will reach out shortly.
                 </p>
               </div>
             )}
           </div>
 
-          {/* Contact Info */}
-          <div>
-            <h2 className="text-heading-lg font-bold mb-6 text-text-primary">
-              Showroom Information
-            </h2>
-
-            <div className="space-y-6">
-              {/* Address */}
-              <div className="glass p-6 rounded-2xl border border-border">
-                <h3 className="text-body-sm font-medium text-text-secondary mb-4">
-                  <Mail className="w-4 h-4 mr-3" /> Showroom Address
-                </h3>
-                <p className="text-body text-text-secondary">
-                  {COMPANY_INFO.address}
-                </p>
+          <div className="space-y-5">
+            <div className="bg-surface-container-low/80 border border-white/[0.08] p-6 rounded-xl">
+              <div className="flex items-center gap-2 font-telemetry-badge text-[11px] text-surface-tint uppercase mb-3">
+                <MapPin className="w-4 h-4" />
+                Bengaluru Flagship Showroom
               </div>
-
-              {/* Phone */}
-              <div className="glass p-6 rounded-2xl border border-border">
-                <h3 className="text-body-sm font-medium text-text-secondary mb-4">
-                  <Phone className="w-4 h-4 mr-3" /> Contact Number
-                </h3>
-                <p className="text-body text-text-secondary font-medium">
-                  {COMPANY_INFO.phone}
-                </p>
-                <p className="text-body-sm text-text-secondary">
-                  Business Hours: {COMPANY_INFO.hours}
-                </p>
-              </div>
-
-              {/* Email */}
-              <div className="glass p-6 rounded-2xl border border-border">
-                <h3 className="text-body-sm font-medium text-text-secondary mb-4">
-                  <Globe className="w-4 h-4 mr-3" /> Email
-                </h3>
-                <p className="text-body text-text-secondary">
-                  <a href={`mailto:${COMPANY_INFO.email}`} className="text-primary-400 hover:underline">
-                    {COMPANY_INFO.email}
-                  </a>
-                </p>
-              </div>
-
-              {/* WhatsApp */}
-              <div className="glass p-6 rounded-2xl border border-border">
-                <h3 className="text-body-sm font-medium text-text-secondary mb-4">
-                  <MessageCircle className="w-4 h-4 mr-3" /> WhatsApp Support
-                </h3>
-                <a
-                  href={`https://wa.me/${COMPANY_INFO.phone.replace(/\D/g, '')}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-2 px-5 py-3 bg-green-600/20 text-green-400 border border-green-500/30 rounded-full font-medium text-caption"
-                >
-                  Chat on WhatsApp
-                </a>
-              </div>
+              <p className="font-headline-sm text-primary font-semibold">{COMPANY_INFO.address}</p>
+              <p className="font-body-md text-on-surface-variant mt-1">{COMPANY_INFO.addressSub}</p>
             </div>
 
-            {/* Quick Links */}
-            <div className="mt-8 p-6 bg-background-tertiary rounded-xl">
-              <h3 className="text-body-sm font-medium text-text-secondary mb-4">Quick Links</h3>
-              <nav className="space-y-3">
-                {[
-                  'Home',
-                  'All Laptops',
-                  'About Us',
-                  'Contact',
-                  'FAQ',
-                  'Privacy Policy',
-                ].map((link) => (
-                  <Link key={link} to={`/${link.toLowerCase()}`} className="text-body-sm text-text-secondary hover:text-primary-400 transition-colors">
-                    {link}
-                  </Link>
-                ))}
-              </nav>
+            <div className="bg-surface-container-low/80 border border-white/[0.08] p-6 rounded-xl">
+              <div className="flex items-center gap-2 font-telemetry-badge text-[11px] text-primary-container uppercase mb-3">
+                <Phone className="w-4 h-4" />
+                Benchmarking Hotline
+              </div>
+              <a
+                href={`tel:${COMPANY_INFO.phone.replace(/\s+/g, '')}`}
+                className="font-telemetry-data text-[16px] text-primary font-bold hover:text-primary-container transition-colors"
+              >
+                {COMPANY_INFO.phone}
+              </a>
+              <p className="font-body-sm text-on-surface-variant mt-2">{COMPANY_INFO.hours}</p>
+            </div>
+
+            <div className="bg-surface-container-low/80 border border-white/[0.08] p-6 rounded-xl">
+              <div className="flex items-center gap-2 font-telemetry-badge text-[11px] text-secondary uppercase mb-3">
+                <MessageSquare className="w-4 h-4" />
+                WhatsApp Express Support
+              </div>
+              <p className="font-body-md text-on-surface-variant mb-4">
+                Reserve a 30-minute FLIR thermal and sound-chamber test before visiting.
+              </p>
+              <a
+                href={`https://wa.me/${COMPANY_INFO.phone.replace(/\D/g, '')}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-outline btn-sm"
+              >
+                Message on WhatsApp
+              </a>
             </div>
           </div>
         </div>

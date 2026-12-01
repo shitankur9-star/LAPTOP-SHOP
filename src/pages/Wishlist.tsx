@@ -1,46 +1,41 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
-import { Heart, Trash2, ShoppingCart, ArrowRight } from 'lucide-react';
+import { Heart, Trash2, ShoppingCart } from 'lucide-react';
 import { useWishlist } from '@/contexts/WishlistContext';
 import { useCart } from '@/contexts/CartContext';
+import { useToast } from '@/contexts/ToastContext';
 import { SectionContainer } from '@/components/common/Layout';
+import { products, FALLBACK_LAPTOP_IMAGE } from '@/utils/productData';
 import { formatPrice } from '@/utils/formatters';
-
-import { products as catalogProducts } from '@/utils/productData';
-
+import type { Product } from '@/types/product';
 
 export function Wishlist() {
   const { items, removeItem, clearWishlist } = useWishlist();
   const { addItem } = useCart();
+  const { showToast } = useToast();
 
-  const wishlistItems = catalogProducts.filter((product) => items.includes(product.id));
+  const wishlistItems = products.filter((p) => items.includes(p.id));
 
-  const handleAddToCart = (product: (typeof catalogProducts)[number]) => {
-    addItem(product, 1, product.colors[0] ?? 'Default');
+  const handleAddToCart = (product: Product) => {
+    addItem(product, 1, product.colors[0] || 'Obsidian');
+    showToast('Added to Cart', `${product.name} moved to deployment queue.`);
   };
 
   if (wishlistItems.length === 0) {
     return (
       <SectionContainer>
         <div className="py-24 text-center">
-          <motion.div
-            className="w-24 h-24 rounded-full bg-background-tertiary flex items-center justify-center mx-auto mb-8"
-            initial={{ scale: 0 }}
-            animate={{ scale: 1 }}
-            transition={{ type: 'spring', stiffness: 200 }}
-          >
-            <Heart className="w-12 h-12 text-text-muted" />
-          </motion.div>
-          <h1 className="font-display text-display-md font-bold mb-4 text-text-primary">
+          <div className="w-20 h-20 rounded-full bg-surface-container-low border border-white/[0.08] flex items-center justify-center mx-auto mb-6">
+            <Heart className="w-10 h-10 text-secondary" />
+          </div>
+          <h1 className="font-display text-headline-xl font-bold mb-3 text-primary">
             Your Wishlist is Empty
           </h1>
-          <p className="text-body-lg text-text-secondary mb-8 max-w-md mx-auto">
-            Save items you love and they'll appear here for easy access.
+          <p className="font-body-lg text-on-surface-variant mb-8 max-w-md mx-auto">
+            Bookmark rigs from the showroom or Comparison Arena to track configurations here.
           </p>
-          <Link to="/products" className="btn btn-primary">
-            <Heart className="w-5 h-5 mr-2" />
-            Browse Products
+          <Link to="/products" className="btn-primary">
+            Browse Hardware Fleet
           </Link>
         </div>
       </SectionContainer>
@@ -49,16 +44,18 @@ export function Wishlist() {
 
   return (
     <SectionContainer>
-      <div className="py-8">
-        <div className="flex items-center justify-between mb-8">
-          <h1 className="font-display text-display-lg font-bold text-text-primary">
-            My Wishlist
-          </h1>
+      <div className="py-10">
+        <div className="flex items-center justify-between mb-8 pb-4 border-b border-white/[0.06]">
+          <div>
+            <span className="font-telemetry-badge text-[10px] text-secondary uppercase tracking-widest">
+              SAVED CONFIGURATIONS
+            </span>
+            <h1 className="font-display text-headline-xl font-bold text-primary">
+              Saved Hardware ({wishlistItems.length})
+            </h1>
+          </div>
           {wishlistItems.length > 1 && (
-            <button
-              onClick={clearWishlist}
-              className="text-body-sm text-primary-400 hover:text-primary-300 transition-colors"
-            >
+            <button type="button" onClick={clearWishlist} className="btn-secondary btn-sm">
               Clear All
             </button>
           )}
@@ -66,79 +63,56 @@ export function Wishlist() {
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {wishlistItems.map((product) => (
-            <motion.div
+            <div
               key={product.id}
-              className="glass flex flex-col overflow-hidden"
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5 }}
+              className="bg-surface-container-low/85 border border-white/[0.08] rounded-xl overflow-hidden flex flex-col"
             >
-              <div className="relative aspect-[4/3] overflow-hidden">
+              <div className="relative h-48 bg-surface-container-lowest p-4 flex items-center justify-center">
                 <img
-                  src={product.images[0]}
+                  src={product.images[0] || FALLBACK_LAPTOP_IMAGE}
                   alt={product.name}
-                  className="w-full h-full object-cover transition-transform duration-700 hover:scale-105"
-                  loading="lazy"
+                  onError={(e) => {
+                    e.currentTarget.src = FALLBACK_LAPTOP_IMAGE;
+                  }}
+                  className="max-h-full max-w-full object-contain"
                 />
-                {product.discountPercentage > 0 && (
-                  <span className="absolute top-4 left-4 badge badge-secondary backdrop-blur px-3 py-1">
-                    <Heart className="w-3 h-3 mr-1" />
-                    {product.discountPercentage}% OFF
-                  </span>
-                )}
-                {!product.inStock && (
-                  <span className="absolute top-4 left-4 badge badge-danger backdrop-blur px-3 py-1">
-                    Out of Stock
-                  </span>
-                )}
                 <button
+                  type="button"
                   onClick={() => removeItem(product.id)}
-                  className="absolute top-4 right-4 p-2 rounded-lg bg-background-secondary/80 backdrop-blur text-text-secondary hover:text-red-400 hover:bg-red-500/10 transition-all"
-                  aria-label={`Remove ${product.name} from wishlist`}
+                  className="absolute top-3 right-3 p-2 rounded-lg bg-surface-container text-outline hover:text-error transition-colors"
+                  aria-label={`Remove ${product.name}`}
                 >
-                  <Trash2 className="w-5 h-5" />
+                  <Trash2 className="w-4 h-4" />
                 </button>
               </div>
-
-              <div className="p-4 flex flex-col flex-1">
-                <div className="flex justify-between items-start">
-                  <span className="text-body-sm text-text-muted">{product.brand}</span>
-                </div>
-                <Link to={`/products/${product.id}`}>
-                  <h3 className="font-medium text-text-primary hover:text-primary-400 transition-colors mt-1 mb-3 line-clamp-1">
-                    {product.name}
-                  </h3>
+              <div className="p-5 flex-1 flex flex-col">
+                <span className="font-telemetry-badge text-[10px] text-secondary uppercase">
+                  {product.brand}
+                </span>
+                <Link
+                  to={`/products/${product.id}`}
+                  className="font-headline-sm text-[16px] font-bold text-primary hover:text-primary-container transition-colors mt-0.5"
+                >
+                  {product.name}
                 </Link>
-
-                <div className="flex items-baseline gap-1 mt-auto">
-                  <span className="text-heading-md font-bold text-text-primary">
-                    ₹{product.discountedPrice.toLocaleString('en-IN')}
+                <p className="font-telemetry-data text-[12px] text-on-surface-variant mt-1 mb-4">
+                  {product.processor} • {product.graphics}
+                </p>
+                <div className="mt-auto flex items-center justify-between gap-3 pt-3 border-t border-white/[0.06]">
+                  <span className="font-headline-sm text-[18px] font-bold text-primary-container">
+                    {formatPrice(product.discountedPrice)}
                   </span>
-                  {product.originalPrice > product.discountedPrice && (
-                    <span className="text-body-sm text-text-muted line-through">
-                      ₹{product.originalPrice.toLocaleString('en-IN')}
-                    </span>
-                  )}
-                </div>
-
-                <div className="flex gap-3 mt-4 pt-4 border-t border-border">
                   <button
+                    type="button"
                     onClick={() => handleAddToCart(product)}
-                    disabled={!product.inStock}
-                    className="flex-1 btn btn-primary"
+                    className="btn-primary btn-sm"
                   >
-                    <ShoppingCart className="w-4 h-4 mr-1" />
+                    <ShoppingCart className="w-3.5 h-3.5" />
                     Add to Cart
                   </button>
-                  <Link
-                    to={`/products/${product.id}`}
-                    className="flex-1 btn btn-outline text-center text-body-sm"
-                  >
-                    Details <ArrowRight className="w-4 h-4 ml-1" />
-                  </Link>
                 </div>
               </div>
-            </motion.div>
+            </div>
           ))}
         </div>
       </div>

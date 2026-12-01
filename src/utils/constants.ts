@@ -12,12 +12,12 @@ export const BRANDS = [
 ] as const;
 
 export const CATEGORIES = [
-  { id: 'gaming', title: 'Gaming Laptops', description: 'High-performance machines for serious gamers' },
-  { id: 'business', title: 'Business Laptops', description: 'Professional laptops for productivity and mobility' },
-  { id: 'student', title: 'Student Laptops', description: 'Affordable laptops for education and learning' },
-  { id: 'creator', title: 'Creator Laptops', description: 'Color-accurate displays for content creation' },
-  { id: 'ultrabook', title: 'Ultrabooks', description: 'Ultra-portable premium laptops' },
-  { id: 'macbook', title: 'MacBooks', description: 'Apple\'s premium laptop lineup' },
+  { id: 'gaming', title: 'Gaming Laptops', description: 'High-TGP RTX 40-series rigs built for competitive dominance' },
+  { id: 'business', title: 'Business Workstations', description: 'Enterprise-grade silicon portables for mission-critical mobility' },
+  { id: 'student', title: 'Student Laptops', description: 'Balanced power and battery endurance for engineering & study' },
+  { id: 'creator', title: 'Creator Workstations', description: 'Pantone-validated OLED & 100% DCI-P3 calibrated panels' },
+  { id: 'ultrabook', title: 'Featherweight Ultrabooks', description: 'CNC aluminum unibody machines under 1.5kg' },
+  { id: 'macbook', title: 'MacBook Pro & Air', description: 'Apple Silicon unified memory architectural flagships' },
 ] as const;
 
 export const PROCESSORS = [
@@ -129,83 +129,68 @@ export const INDIAN_STATES = [
 
 export const PAYMENT_METHODS = [
   { id: 'cod', name: 'Cash on Delivery', description: 'Pay when you receive your order', icon: '💵' },
-  { id: 'upi', name: 'UPI', description: 'Scan QR code or enter UPI ID', icon: '📱' },
-  { id: 'card', name: 'Credit/Debit Card', description: 'Secure card payment gateway', icon: '💳' },
-  { id: 'netbanking', name: 'Net Banking', description: 'Pay directly from your bank', icon: '🏦' },
+  { id: 'upi', name: 'UPI Auto-Pay', description: 'Scan QR code or enter UPI ID', icon: '📱' },
+  { id: 'card', name: 'Visa 3D-Secure / Mastercard', description: 'Secure card payment gateway', icon: '💳' },
+  { id: 'netbanking', name: 'Net Banking / Vault', description: 'Pay directly from your bank', icon: '🏦' },
 ] as const;
 
 export const NAV_LINKS = [
   { label: 'Home', href: '/' },
   { label: 'All Laptops', href: '/products' },
-  { label: 'Gaming Laptops', href: '/products?category=gaming' },
-  { label: 'Business Laptops', href: '/products?category=business' },
-  { label: 'Accessories', href: '/products?category=accessories' },
-  { label: 'About Us', href: '/about' },
+  { label: 'Gaming', href: '/products?category=gaming' },
+  { label: 'Business', href: '/products?category=business' },
+  { label: 'Ultrabooks', href: '/products?category=ultrabook' },
+  { label: 'Compare', href: '/compare' },
+  { label: 'About', href: '/about' },
   { label: 'Contact', href: '/contact' },
 ] as const;
 
 export const FOOTER_LINKS = {
+  hardwareMatrix: [
+    { label: 'RTX 40-Series Fleet', href: '/products?category=gaming' },
+    { label: 'Esports Rigs (240Hz+)', href: '/products?category=gaming' },
+    { label: 'Architectural Portables', href: '/products?category=business' },
+    { label: 'Featherweight Flagships', href: '/products?category=ultrabook' },
+    { label: 'Thermal Comparison Matrix', href: '/compare' },
+  ],
   quickLinks: [
     { label: 'Home', href: '/' },
     { label: 'All Laptops', href: '/products' },
-    { label: 'Gaming Laptops', href: '/products?category=gaming' },
-    { label: 'Business Laptops', href: '/products?category=business' },
-    { label: 'Student Laptops', href: '/products?category=student' },
-    { label: 'Creator Laptops', href: '/products?category=creator' },
-    { label: 'Ultrabooks', href: '/products?category=ultrabook' },
-    { label: 'MacBooks', href: '/products?category=macbook' },
-  ],
-  categories: [
-    { label: 'Gaming Laptops', href: '/products?category=gaming' },
-    { label: 'Business Laptops', href: '/products?category=business' },
-    { label: 'Student Laptops', href: '/products?category=student' },
-    { label: 'Creator Laptops', href: '/products?category=creator' },
-    { label: 'Ultrabooks', href: '/products?category=ultrabook' },
-    { label: 'MacBooks', href: '/products?category=macbook' },
-    { label: 'Accessories', href: '/products?category=accessories' },
-    { label: 'Refurbished', href: '/products?category=refurbished' },
+    { label: 'Silicon Arena', href: '/compare' },
+    { label: 'Wishlist', href: '/wishlist' },
   ],
   support: [
-    { label: 'Contact Us', href: '/contact' },
+    { label: 'Contact & Concierge', href: '/contact' },
     { label: 'FAQs', href: '/faq' },
-    { label: 'Warranty Info', href: '/warranty' },
-    { label: 'Return Policy', href: '/returns' },
-    { label: 'Shipping Info', href: '/shipping' },
-    { label: 'Track Order', href: '/track-order' },
-    { label: 'Service Centers', href: '/service-centers' },
-    { label: 'Financing Options', href: '/financing' },
+    { label: 'Warranty Status', href: '/contact' },
+    { label: 'Tech Insights', href: '/blog' },
   ],
   company: [
-    { label: 'About Us', href: '/about' },
-    { label: 'Careers', href: '/careers' },
-    { label: 'Press', href: '/press' },
-    { label: 'Blog', href: '/blog' },
-    { label: 'Investors', href: '/investors' },
-    { label: 'Sustainability', href: '/sustainability' },
-    { label: 'Privacy Policy', href: '/privacy' },
-    { label: 'Terms of Service', href: '/terms' },
+    { label: 'About Showroom', href: '/about' },
+    { label: 'Privacy Policy', href: '/about' },
+    { label: 'Terms of Service', href: '/about' },
   ],
 } as const;
 
 export const SOCIAL_LINKS = [
   { name: 'Twitter', href: 'https://twitter.com', icon: 'twitter' },
-  { name: 'Facebook', href: 'https://facebook.com', icon: 'facebook' },
   { name: 'Instagram', href: 'https://instagram.com', icon: 'instagram' },
   { name: 'YouTube', href: 'https://youtube.com', icon: 'youtube' },
   { name: 'LinkedIn', href: 'https://linkedin.com', icon: 'linkedin' },
-  { name: 'Discord', href: 'https://discord.com', icon: 'discord' },
 ] as const;
 
 export const COMPANY_INFO = {
   name: "ANKUR'S LAPTOP SHOWROOM",
   tagline: 'Discover Power. Experience Innovation.',
-  description: 'Your trusted technology destination for premium laptops and electronics. We bring you the latest innovations from top brands with expert guidance and unmatched service.',
-  address: '123 Tech Park, Sector 18, Gurugram, Haryana 122015',
-  phone: '+91 98765 43210',
-  email: 'support@ankurslaptopshowroom.com',
-  hours: 'Mon - Sat: 10:00 AM - 8:00 PM | Sun: 11:00 AM - 6:00 PM',
-  gstNumber: '06AAAAA0000A1Z5',
-  cin: 'U74999HR2024PTC123456',
+  description:
+    'Premier destination for bespoke gaming workstations, enterprise portables, and aerospace-engineered mobile computation systems. Built strictly for the elite enthusiast.',
+  address: 'Titanium Arcade, 4th Floor, Tech Boulevard',
+  addressSub: 'Silicon Corridor, Bengaluru 560103',
+  phone: '+91 98450 78210',
+  email: 'concierge@ankurslaptopshowroom.com',
+  hours: 'Mon - Sun: 10:00 AM - 09:30 PM IST',
+  gstNumber: '29AAAAA0000A1Z5',
+  cin: 'U74999KA2025PTC123456',
 } as const;
 
 export const ANIMATION_DURATIONS = {
@@ -226,6 +211,7 @@ export const BREAKPOINTS = {
 export const LOCAL_STORAGE_KEYS = {
   CART: 'ankur_cart',
   WISHLIST: 'ankur_wishlist',
+  COMPARE: 'ankur_compare_slots',
   THEME: 'ankur_theme',
   RECENTLY_VIEWED: 'ankur_recently_viewed',
   USER_PREFERENCES: 'ankur_user_preferences',

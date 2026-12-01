@@ -1,42 +1,32 @@
-
 import React, { useState } from 'react';
-
-import {
-  SectionContainer,
-  SectionTitle,
-  SectionSubtitle,
-} from '@/components/common/Layout';
+import { ChevronRight } from 'lucide-react';
+import { SectionContainer, SectionTitle, SectionSubtitle } from '@/components/common/Layout';
 
 const FAQData = [
   {
-    question: 'What is your shipping policy?',
+    question: 'What is included in Zero-Bloatware Pre-Delivery?',
     answer:
-      'We offer free shipping across India on all orders above ₹25,000. Orders are shipped within 2-3 business days after payment confirmation. We use reliable courier services and provide tracking numbers.',
+      'Every Windows laptop is booted in our showroom lab, stripped of trialware and background telemetry, updated to the latest BIOS/GPU drivers, and delivered ready for peak performance.',
   },
   {
-    question: 'What is your return policy?',
+    question: 'Do you include the Noctua NT-H2 or Conductonaut repaste for free?',
     answer:
-      'You can return products within 7 days of delivery for a full refund or exchange. The product must be in its original condition with all accessories and packaging. Return shipping costs are the customer’s responsibility unless the product is defective.',
+      'Yes! Complimentary thermal compound tuning (dropping load temps by 4°C to 7°C) is included free with eligible showroom purchases.',
   },
   {
-    question: 'Do you offer warranty?',
+    question: 'Can I test laptops in person before purchasing?',
     answer:
-      'Yes, all our products come with manufacturer warranty. We also offer extended warranty options for an additional fee. Warranty covers manufacturing defects and hardware failures under normal use.',
+      'Yes, visit Titanium Arcade, 4th Floor, Tech Boulevard, Bengaluru 560103 for a free 30-minute hands-on Cinebench, 3DMark, and FLIR thermal imaging session.',
   },
   {
-    question: 'What payment methods do you accept?',
+    question: 'What is your shipping and warranty turnaround?',
     answer:
-      'We accept various payment methods including Credit/Debit Cards, UPI, Cash on Delivery, Net Banking, and Paytm. All transactions are secure and encrypted.',
+      'Insured express shipping is free pan-India. Walk-in showroom warranty claims in Bengaluru carry a priority 48-hour turnaround.',
   },
   {
-    question: 'Can I customize a laptop?',
+    question: 'Can I upgrade RAM and NVMe SSD before delivery?',
     answer:
-      'Yes! We offer customization options for RAM, storage, and accessories. Contact our team for a quote on customized configurations.',
-  },
-  {
-    question: 'Do you have physical showroom?',
-    answer:
-      'Yes, we have a physical showroom in Gurugram, Haryana. You can visit us at 123 Tech Park, Sector 18, Gurugram for hands-on experience with our products.',
+      'Yes, dual-SODIMM and dual-M.2 machines like the HP Victus 16 and Legion Pro 7i can be upgraded on our showroom bench with full warranty retention.',
   },
 ];
 
@@ -45,55 +35,48 @@ export function FAQ() {
 
   return (
     <SectionContainer>
-      <SectionTitle>Frequently Asked Questions</SectionTitle>
+      <div className="py-12 lg:py-16 max-w-3xl mx-auto">
+        <span className="font-telemetry-badge text-[10px] text-primary-container uppercase tracking-widest">
+          KNOWLEDGE BASE
+        </span>
+        <SectionTitle>Frequently Asked Questions</SectionTitle>
+        <SectionSubtitle>
+          Answers on showroom thermal tuning, TGP testing, warranty coverage, and delivery.
+        </SectionSubtitle>
 
-      <SectionSubtitle className="max-w-3xl mx-auto">
-        Find answers to common questions about our products, services, and policies
-      </SectionSubtitle>
-
-      <div className="space-y-6 mt-8">
-        {FAQData.map((item, index) => (
-          <div
-            key={item.question}
-            className="border-t border-gray-200 border-b pb-4"
-          >
-            <div className="flex justify-between items-center mb-2">
-              <span className="text-lg font-medium text-primary-600">
-                {item.question}
-              </span>
-
-              <button
-                type="button"
-                onClick={() =>
-                  setOpenIndex(openIndex === index ? null : index)
-                }
-                className="text-gray-500 hover:text-primary-600 transition-colors"
-                aria-expanded={openIndex === index}
-                aria-label={`Toggle ${item.question}`}
+        <div className="space-y-3 mt-8">
+          {FAQData.map((item, index) => {
+            const isOpen = openIndex === index;
+            return (
+              <div
+                key={item.question}
+                className="bg-surface-container-low/80 border border-white/[0.08] rounded-xl overflow-hidden"
               >
-                <span className="w-7 h-7 rounded-full bg-gray-200 flex items-center justify-center">
-                  <svg
-                    className={`w-4 h-4 transition-transform ${
-                      openIndex === index ? 'rotate-90' : ''
+                <button
+                  type="button"
+                  onClick={() => setOpenIndex(isOpen ? null : index)}
+                  className="w-full px-5 py-4 flex justify-between items-center text-left gap-4 hover:bg-surface-container/60 transition-colors"
+                  aria-expanded={isOpen}
+                >
+                  <span className="font-headline-sm text-[15px] font-semibold text-primary">
+                    {item.question}
+                  </span>
+                  <ChevronRight
+                    className={`w-5 h-5 text-primary-container shrink-0 transition-transform ${
+                      isOpen ? 'rotate-90' : ''
                     }`}
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                    strokeWidth="2"
-                  >
-                    <path d="M8 7l7 7-7 7" />
-                  </svg>
-                </span>
-              </button>
-            </div>
+                  />
+                </button>
 
-            {openIndex === index && (
-              <div className="pl-5 text-gray-700 text-base leading-relaxed">
-                {item.answer}
+                {isOpen && (
+                  <div className="px-5 pb-4 font-body-md text-on-surface-variant border-t border-white/[0.05] pt-3">
+                    {item.answer}
+                  </div>
+                )}
               </div>
-            )}
-          </div>
-        ))}
+            );
+          })}
+        </div>
       </div>
     </SectionContainer>
   );

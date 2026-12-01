@@ -3,7 +3,6 @@ import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Tag, Clock } from 'lucide-react';
 import type { PromotionalOffer } from '@/types/product';
-import { useReducedMotion } from '@/hooks/useReducedMotion';
 
 interface SpecialOffersProps {
   offers: PromotionalOffer[];
@@ -37,44 +36,29 @@ function useCountdown(targetDate?: Date) {
 }
 
 export function SpecialOffers({ offers }: SpecialOffersProps) {
-  const reducedMotion = useReducedMotion();
   const countdown = useCountdown(offers[0]?.validUntil);
 
   if (!offers || offers.length === 0) return null;
 
   return (
-    <div className="section-container py-16 lg:py-24">
-      <div className="text-center mb-12">
-        <motion.h2
-          className="font-display text-display-lg font-bold mb-4 text-text-primary"
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8 }}
-        >
-          UNBEATABLE DEALS. UNLIMITED PERFORMANCE.
-        </motion.h2>
-        <motion.p
-          className="text-body-lg text-text-secondary max-w-2xl mx-auto"
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8, delay: 0.2 }}
-        >
-          Limited-time offers on premium gaming laptops, student discounts, and exclusive bundles.
-        </motion.p>
+    <div className="section-container py-14 lg:py-20 border-t border-white/[0.06]">
+      <div className="text-center mb-10">
+        <span className="font-telemetry-badge text-[10px] text-primary-container uppercase tracking-widest">
+          PROMOTION ACTIVE • CODE ANKURPRO
+        </span>
+        <h2 className="font-display text-headline-xl-mobile md:text-headline-xl font-bold mt-1 mb-3 text-primary">
+          Mega Tech Fest Offers
+        </h2>
+        <p className="font-body-lg text-on-surface-variant max-w-2xl mx-auto">
+          Up to 35% OFF on RTX 40-Series rigs plus complimentary thermal compound tuning and extended warranty.
+        </p>
 
-        {/* Countdown Timer */}
         {offers[0]?.validUntil && (
-          <motion.div
-            className="flex items-center justify-center gap-4 mt-8"
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.4 }}
-          >
-            <Clock className="w-5 h-5 text-primary-400" />
-            <span className="text-body-sm text-text-secondary">Ends in:</span>
+          <div className="flex items-center justify-center gap-4 mt-6">
+            <Clock className="w-4 h-4 text-primary-container" />
+            <span className="font-telemetry-badge text-[11px] text-on-surface-variant uppercase">
+              Window Closes In:
+            </span>
             <div className="flex gap-2">
               {[
                 { value: countdown.days, label: 'Days' },
@@ -83,55 +67,53 @@ export function SpecialOffers({ offers }: SpecialOffersProps) {
                 { value: countdown.seconds, label: 'Sec' },
               ].map((item) => (
                 <div key={item.label} className="flex flex-col items-center">
-                  <div className="w-12 h-12 rounded-xl bg-background-tertiary border border-border flex items-center justify-center countdown-digit text-body-lg">
+                  <div className="w-11 h-11 rounded-lg bg-surface-container-low border border-white/[0.08] flex items-center justify-center countdown-digit text-[16px]">
                     {String(item.value).padStart(2, '0')}
                   </div>
-                  <span className="text-caption text-text-muted mt-1">{item.label}</span>
+                  <span className="font-telemetry-badge text-[9px] text-outline mt-1 uppercase">
+                    {item.label}
+                  </span>
                 </div>
               ))}
             </div>
-          </motion.div>
+          </div>
         )}
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {offers.map((offer, index) => (
           <motion.div
             key={offer.id}
-            className="group relative overflow-hidden rounded-3xl border border-border"
-            initial={{ opacity: 0, scale: 0.95 }}
-            whileInView={{ opacity: 1, scale: 1 }}
+            className="group relative overflow-hidden rounded-xl border border-white/[0.08] hover:border-primary-container/40 bg-surface-container-low/80 backdrop-blur-xl transition-all"
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: index * 0.15 }}
-            whileHover={reducedMotion ? {} : { scale: 1.02 }}
+            transition={{ duration: 0.45, delay: index * 0.1 }}
           >
-            <div className="absolute inset-0 bg-background-card" />
-            <div className="absolute inset-0 bg-gradient-to-br from-primary-500/10 via-transparent to-secondary-500/10" />
-
             <div className="grid md:grid-cols-2 relative">
-              <div className="relative aspect-[4/3] md:aspect-auto overflow-hidden">
+              <div className="relative aspect-[4/3] md:aspect-auto overflow-hidden bg-surface-container-lowest">
                 <img
                   src={offer.image}
                   alt={offer.title}
-                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                  className="w-full h-full object-cover opacity-80 group-hover:scale-105 transition-transform duration-700"
                   loading="lazy"
                 />
-                <div className="absolute top-4 left-4">
-                  <span className="badge badge-primary backdrop-blur px-3 py-1 inline-flex items-center gap-1">
+                <div className="absolute top-3 left-3">
+                  <span className="telemetry-chip-cyan backdrop-blur inline-flex items-center gap-1">
                     <Tag className="w-3 h-3" />
                     {offer.discount}
                   </span>
                 </div>
               </div>
 
-              <div className="p-6 md:p-8 flex flex-col justify-center">
-                <h3 className="font-display text-heading-lg font-bold text-text-primary mb-3">
+              <div className="p-6 flex flex-col justify-center">
+                <h3 className="font-headline-md text-headline-md font-bold text-primary mb-2">
                   {offer.title}
                 </h3>
-                <p className="text-body text-text-secondary mb-6">{offer.description}</p>
+                <p className="font-body-md text-on-surface-variant mb-5">{offer.description}</p>
                 <Link
                   to={offer.ctaLink}
-                  className="inline-flex items-center gap-2 text-primary-400 font-medium hover:gap-3 transition-all w-fit"
+                  className="inline-flex items-center gap-2 text-primary-container font-label-action text-[13px] font-bold hover:gap-3 transition-all w-fit"
                 >
                   {offer.ctaText}
                   <ArrowRight className="w-4 h-4" />

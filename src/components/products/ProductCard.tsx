@@ -1,10 +1,13 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Link } from 'react-router-dom';
-import { Heart, ShoppingCart, ArrowRight } from 'lucide-react';
+import { Link, useNavigate } from 'react-router-dom';
+import { Heart, ShoppingCart, GitCompareArrows } from 'lucide-react';
 import { classNames } from '@/utils/formatters';
 import { useCart } from '@/contexts/CartContext';
 import { useWishlist } from '@/contexts/WishlistContext';
+import { useCompare } from '@/contexts/CompareContext';
+import { useToast } from '@/contexts/ToastContext';
+import { getProductTelemetry, FALLBACK_LAPTOP_IMAGE } from '@/utils/productData';
 import type { Product } from '@/types/product';
 
 export interface ProductCardProps {
@@ -16,123 +19,204 @@ export interface ProductCardProps {
 export function ProductCard({ product, size = 'md', showButtons = true }: ProductCardProps) {
   const { addItem } = useCart();
   const { toggleItem, isInWishlist } = useWishlist();
+  const { addToCompare, isInCompare } = useCompare();
+  const { showToast } = useToast();
+  const navigate = useNavigate();
+
+  const telemetry = getProductTelemetry(product);
+  const inCompare = isInCompare(product.id);
+  const wishlisted = isInWishlist(product.id);
 
   const handleAddToCart = (e: React.MouseEvent) => {
+    e.preventDefault();
     e.stopPropagation();
-    addItem(product, 1, product.colors[0] || 'default');
+    addItem(product, 1, product.colors[0] || 'Obsidian');
+    showToast(
+      'Added to Cart',
+      `${product.name} (₹${product.discountedPrice.toLocaleString('en-IN')}) reserved with zero-bloatware guarantee.`
+    );
   };
 
   const handleWishlistToggle = (e: React.MouseEvent) => {
+    e.preventDefault();
     e.stopPropagation();
     toggleItem(product.id);
+    showToast(
+      wishlisted ? 'Removed from Wishlist' : 'Saved to Wishlist',
+      `${product.name} ${wishlisted ? 'removed from' : 'added to'} your saved rigs.`
+    );
   };
 
-  const sizeClasses = {
-    sm: 'h-[280px]',
-    md: 'h-[450px]',
-    lg: 'h-[520px]',
+  const handleCompare = (e: React.MouseEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+    if (!inCompare) {
+      addToCompare(product.id);
+      showToast('Arena Slot Updated', `${product.name} deployed into Silicon Comparison Arena.`);
+    } else {
+      navigate('/compare');
+    }
   };
 
-  const originalPrice = product.originalPrice > product.discountedPrice
-    ? product.originalPrice
-    : undefined;
+  const originalPrice =
+    product.originalPrice > product.discountedPrice ? product.originalPrice : undefined;
 
   return (
     <motion.div
       className={classNames(
-        'card group flex flex-col overflow-hidden',
-        sizeClasses[size],
-        showButtons ? 'cursor-pointer' : ''
+        'flex flex-col bg-surface-container-low/90 backdrop-blur-xl rounded-xl p-4 border border-white/[0.08] hover:border-primary-container/40 hover:shadow-[0_0_30px_rgba(0,242,254,0.16)] transition-all relative overflow-hidden group',
+        size === 'sm' ? 'min-h-[340px]' : 'min-h-[430px]'
       )}
-      initial={{ opacity: 0, y: 30 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.6 }}
-      whileHover={{ y: -8 }}
+      initial={{ opacity: 0, y: 20 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+      transition={{ duration: 0.4 }}
     >
-      <div className="relative flex-1 overflow-hidden bg-background-tertiary">
-        <img
-          src={product.images[0] || '/images/placeholder.jpg'}
-          alt={product.name}
-          className="w-full h-full object-cover product-image transition-all duration-700 ease-out group-hover:scale-105"
-          loading="lazy"
-        />
-        {product.discountPercentage > 0 && (
-          <span className="absolute top-4 left-4 badge badge-secondary backdrop-blur px-3 py-1">
-            {product.discountPercentage}% OFF
-          </span>
-        )}
-        {!product.inStock && (
-          <span className="absolute top-4 left-4 badge badge-danger backdrop-blur px-3 py-1">
-            Out of Stock
-          </span>
-        )}
-        <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+      <div className="absolute -top-12 -right-12 w-28 h-28 bg-primary-container/10 rounded-full blur-2xl pointer-events-none group-hover:bg-primary-container/20 transition-all" />
+
+      {/* Top Telemetry Badge & Quick Controls */}
+      <div className="flex items-center justify-between gap-2 mb-2 relative z-10">
+        <span className="px-2 py-0.5 rounded bg-primary-container/15 text-primary-container font-telemetry-badge text-[10px] font-semibold uppercase truncate">
+          {telemetry.badge}
+        </span>
+
+        <div className="flex items-center gap-1">
           <button
-            onClick={handleAddToCart}
-            className="btn btn-primary px-8 py-4 whitespace-nowrap"
-            aria-label={`Add ${product.name} to cart`}
-            disabled={!product.inStock}
+            type="button"
+            onClick={handleCompare}
+            className={classNames(
+              'p-1.5 rounded-lg transition-colors',
+              inCompare
+                ? 'bg-primary-container/20 text-primary-container'
+                : 'bg-surface-container text-outline hover:text-primary-container hover:bg-surface-container-high'
+            )}
+            title={inCompare ? 'Open in Comparison Arena' : 'Deploy to Comparison Arena'}
+            aria-label="Compare laptop"
           >
-            Add to Cart
-            <ShoppingCart className="w-5 h-5 ml-2" />
+            <GitCompareArrows className="w-4 h-4" />
+          </button>
+
+          <button
+            type="button"
+            onClick={handleWishlistToggle}
+            className={classNames(
+              'p-1.5 rounded-lg transition-colors',
+              wishlisted
+                ? 'bg-secondary-container/40 text-secondary'
+                : 'bg-surface-container text-outline hover:text-secondary hover:bg-surface-container-high'
+            )}
+            aria-label={wishlisted ? 'Remove from wishlist' : 'Add to wishlist'}
+          >
+            <Heart className="w-4 h-4" fill={wishlisted ? 'currentColor' : 'none'} />
           </button>
         </div>
-        <button
-          onClick={handleWishlistToggle}
-          className="absolute top-4 right-4 p-2 rounded-lg bg-white/10 backdrop-blur text-text-secondary hover:text-primary-400 hover:bg-primary-500/20 transition-all z-10"
-          aria-label={isInWishlist(product.id) ? 'Remove from wishlist' : 'Add to wishlist'}
-        >
-          <Heart className="w-5 h-5" fill={isInWishlist(product.id) ? 'currentColor' : 'none'} stroke="currentColor" />
-        </button>
       </div>
-      <div className="p-4 flex flex-col gap-3 flex-1">
-        <div className="flex justify-between items-start">
-          <span className="text-body-sm font-medium text-text-muted">{product.brand}</span>
-          {product.discountPercentage > 0 && originalPrice && (
-            <span className="text-body-sm text-red-500 font-medium">
-              {product.discountPercentage}% off
+
+      {/* Product Image */}
+      <Link
+        to={`/products/${product.id}`}
+        className="relative w-full h-44 flex items-center justify-center overflow-hidden my-1 bg-surface-container-lowest/80 rounded-lg group-hover:shadow-[0_0_25px_rgba(0,242,254,0.14)] transition-all"
+      >
+        <img
+          src={product.images[0] || FALLBACK_LAPTOP_IMAGE}
+          alt={product.name}
+          onError={(e) => {
+            e.currentTarget.src = FALLBACK_LAPTOP_IMAGE;
+          }}
+          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+          loading="lazy"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-surface-container-lowest/90 via-transparent to-transparent" />
+        <div className="absolute bottom-1.5 left-2.5 font-telemetry-badge text-[9px] text-surface-tint">
+          {telemetry.chassisColorTag}
+        </div>
+        {product.discountPercentage > 0 && (
+          <div className="absolute top-2 left-2 px-1.5 py-0.5 rounded bg-secondary-container/70 backdrop-blur text-secondary font-telemetry-badge text-[10px]">
+            {product.discountPercentage}% OFF
+          </div>
+        )}
+      </Link>
+
+      {/* Brand, Title, Telemetry Summary */}
+      <div className="flex flex-col gap-0.5 mt-2">
+        <div className="flex items-center gap-1.5">
+          <span className="font-telemetry-badge text-[10px] text-secondary uppercase">
+            {product.brand}
+          </span>
+          <span className="text-outline text-xs">•</span>
+          <span className="font-telemetry-data text-[11px] text-on-surface-variant">
+            {telemetry.releaseTag}
+          </span>
+        </div>
+        <Link
+          to={`/products/${product.id}`}
+          className="font-headline-sm text-[16px] text-primary font-bold truncate hover:text-primary-container transition-colors"
+        >
+          {product.name}
+        </Link>
+        <p className="font-body-sm text-[12px] text-on-surface-variant truncate">
+          {telemetry.shortSpecs}
+        </p>
+      </div>
+
+      {/* Rating & Tier Strip */}
+      <div className="flex items-center justify-between mt-2.5 bg-surface-container-lowest/50 px-2.5 py-1 rounded">
+        <div className="flex items-center gap-1">
+          <span
+            className="material-symbols-outlined text-surface-tint text-[14px]"
+            style={{ fontVariationSettings: "'FILL' 1" }}
+          >
+            star
+          </span>
+          <span className="font-telemetry-data text-[12px] font-bold text-on-surface">
+            {product.rating}
+          </span>
+          <span className="font-telemetry-badge text-[10px] text-outline">
+            ({product.reviewCount})
+          </span>
+        </div>
+        <span className="font-telemetry-badge text-[10px] text-primary-container">
+          {telemetry.tierLabel}
+        </span>
+      </div>
+
+      {/* Pricing Stack */}
+      <div className="mt-3 flex flex-col">
+        <div className="flex items-baseline gap-2">
+          <span className="font-headline-sm text-[19px] text-primary font-bold">
+            ₹{product.discountedPrice.toLocaleString('en-IN')}
+          </span>
+          {originalPrice && (
+            <span className="font-body-sm text-[12px] text-outline line-through">
+              ₹{originalPrice.toLocaleString('en-IN')}
             </span>
           )}
         </div>
-        <Link to={`/products/${product.id}`} className="text-text-primary font-medium hover:text-primary-400 transition-colors line-clamp-1">
-          {product.name}
-        </Link>
-        <div className="flex items-center justify-between mt-auto">
-          <div className="flex items-baseline gap-1">
-            <span className="text-heading-md font-bold text-text-primary">
-              ₹{product.discountedPrice.toLocaleString('en-IN')}
-            </span>
-            {originalPrice && (
-              <span className="text-body-sm text-text-muted line-through">
-                ₹{originalPrice.toLocaleString('en-IN')}
-              </span>
-            )}
-          </div>
-          <div className="flex items-center gap-1">
-            <span className="text-body-sm text-yellow-400">{product.rating.toFixed(1)}</span>
-            <span className="text-body-xs text-text-muted">({product.reviewCount})</span>
-          </div>
-        </div>
-        {showButtons && (
-          <div className="mt-4 flex gap-3">
-            <button
-              onClick={handleAddToCart}
-              className="flex-1 btn btn-primary"
-              disabled={!product.inStock}
-              aria-label={`Add ${product.name} to cart`}
-            >
-              Add to Cart
-            </button>
-            <Link
-              to={`/products/${product.id}`}
-              className="flex-1 btn btn-outline text-center text-body-sm"
-              aria-label={`View details for ${product.name}`}
-            >
-              Details <ArrowRight className="w-4 h-4 ml-1" />
-            </Link>
-          </div>
-        )}
+        <span className="font-telemetry-data text-[11px] text-surface-tint truncate">
+          {telemetry.emiText}
+        </span>
       </div>
+
+      {/* Actions */}
+      {showButtons && (
+        <div className="mt-auto pt-3 grid grid-cols-2 gap-2">
+          <button
+            type="button"
+            onClick={handleAddToCart}
+            disabled={!product.inStock}
+            className="bg-gradient-to-r from-primary-container to-surface-tint hover:shadow-[0_0_20px_rgba(0,242,254,0.35)] text-on-primary-fixed font-label-action text-[12px] py-2 rounded font-bold transition-all flex items-center justify-center gap-1.5"
+          >
+            <ShoppingCart className="w-3.5 h-3.5" />
+            Add to Cart
+          </button>
+          <Link
+            to={`/products/${product.id}`}
+            className="bg-surface-container-high hover:bg-surface-container-highest text-on-surface font-label-action text-[12px] py-2 rounded transition-all text-center border border-white/[0.06]"
+          >
+            Inspect Specs
+          </Link>
+        </div>
+      )}
     </motion.div>
   );
 }
@@ -149,20 +233,22 @@ export interface MiniProductCardProps {
 
 export function MiniProductCard({ product }: MiniProductCardProps) {
   return (
-    <div className="flex items-center gap-3 p-3 bg-background-tertiary rounded-xl border border-border">
+    <div className="flex items-center gap-3 p-3 bg-surface-container rounded-xl border border-white/[0.08]">
       <img
-        src={product.image}
+        src={product.image || FALLBACK_LAPTOP_IMAGE}
         alt={product.name}
-        className="w-20 h-20 object-cover rounded-lg"
+        onError={(e) => {
+          e.currentTarget.src = FALLBACK_LAPTOP_IMAGE;
+        }}
+        className="w-20 h-16 object-cover rounded-lg"
       />
-      <div className="flex-1 flex flex-col justify-between">
-        <span className="text-body-sm font-medium text-text-primary line-clamp-1">{product.name}</span>
-        <div className="flex justify-between items-baseline">
-          <span className="text-body font-bold text-text-primary">
-            ₹{product.price.toLocaleString('en-IN')}
-          </span>
-          <span className="text-body-sm text-text-muted">{product.category || ''}</span>
-        </div>
+      <div className="flex-1 flex flex-col justify-between min-w-0">
+        <span className="font-headline-sm text-[14px] font-medium text-primary truncate">
+          {product.name}
+        </span>
+        <span className="font-telemetry-data text-[13px] font-bold text-primary-container">
+          ₹{product.price.toLocaleString('en-IN')}
+        </span>
       </div>
     </div>
   );

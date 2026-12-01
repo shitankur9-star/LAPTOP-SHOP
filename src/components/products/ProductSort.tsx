@@ -16,18 +16,19 @@ interface ProductSortProps {
 
 export function ProductSort({ value, onChange }: ProductSortProps) {
   return (
-    <div className="flex items-center justify-between">
-      <div className="flex items-center gap-2 text-text-secondary">
-        <ArrowUpDown className="w-4 h-4 text-text-muted" />
-        <span className="text-body-sm">Sort by:</span>
+    <div className="flex items-center gap-3">
+      <div className="flex items-center gap-1.5 text-on-surface-variant">
+        <ArrowUpDown className="w-4 h-4 text-primary-container" />
+        <span className="font-telemetry-badge text-[11px] uppercase tracking-wider">Sort:</span>
       </div>
       <select
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className="px-4 py-2 bg-background-tertiary border border-border rounded-lg text-text-primary appearance-none cursor-pointer focus:outline-none focus:border-primary-500 focus:ring-2 focus:ring-primary-500/20 transition-all"
+        className="px-3.5 py-2 bg-surface-container-low border border-white/[0.08] rounded-lg font-telemetry-data text-[12px] text-on-surface cursor-pointer focus:outline-none focus:border-primary-container transition-all"
+        aria-label="Sort laptops"
       >
         {sortOptions.map((opt) => (
-          <option key={opt.value} value={opt.value}>
+          <option key={opt.value} value={opt.value} className="bg-surface-container-high">
             {opt.label}
           </option>
         ))}

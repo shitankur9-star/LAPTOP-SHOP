@@ -1,85 +1,79 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import {
-  Shield,
-  Trophy,
-  Target,
-  Headphones,
-  Truck,
-  RefreshCw,
-} from 'lucide-react';
 
-const features = [
+const inclusions = [
   {
-    icon: Shield,
-    title: '100% Genuine Products',
-    description: 'All laptops come with original manufacturer warranty and certification.',
-    gradient: 'from-primary-500 to-primary-600',
+    icon: 'thermostat',
+    title: 'Thermal Compound Upgrade',
+    badge: '4°C - 7°C DROP',
+    description:
+      'Complimentary Noctua NT-H2 or Thermal Grizzly Conductonaut liquid metal repaste verified in our showroom chamber.',
+    accent: 'text-primary-container',
   },
   {
-    icon: Trophy,
-    title: 'Official Warranty',
-    description: 'Manufacturer warranty on all products with extended warranty options available.',
-    gradient: 'from-secondary-500 to-secondary-600',
+    icon: 'verified_user',
+    title: 'Zero-Bloatware Delivery',
+    badge: 'CLEAN OS IMAGE',
+    description:
+      'Every machine ships with a clean, telemetry-stripped Windows 11 Pro or macOS calibration image ready for day-one peak FPS.',
+    accent: 'text-secondary',
   },
   {
-    icon: Target,
-    title: 'Best Competitive Prices',
-    description: 'Price match guarantee ensuring you get the best deal on every purchase.',
-    gradient: 'from-green-500 to-green-600',
+    icon: 'monitor',
+    title: 'X-Rite Color Calibration',
+    badge: 'DELTA E < 1',
+    description:
+      'Spectrophotometer-verified sRGB and DCI-P3 ICC display profiles loaded for creators and competitive players.',
+    accent: 'text-surface-tint',
   },
   {
-    icon: Headphones,
-    title: 'Expert Technical Support',
-    description: '24/7 technical assistance from certified technicians for all your needs.',
-    gradient: 'from-blue-500 to-blue-600',
+    icon: 'support_agent',
+    title: '48-Hr BLR Express Care',
+    badge: 'PRIORITY BENCH',
+    description:
+      'Walk-in showroom warranty, 1 free deep thermal cleaning, and direct engineer support 7 days a week.',
+    accent: 'text-primary-container',
   },
 ];
 
 export function WhyChooseUs() {
   return (
-    <div className="section-container py-16 lg:py-24">
-      <div className="text-center mb-16">
-        <motion.h2
-          className="font-display text-display-lg font-bold mb-4 text-text-primary"
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8 }}
-        >
-          WHY CHOOSE US
-        </motion.h2>
-        <motion.p
-          className="text-body-lg text-text-secondary max-w-2xl mx-auto"
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8, delay: 0.2 }}
-        >
-          Experience premium quality, expert guidance, and unmatched service at ANKUR'S LAPTOP SHOWROOM.
-        </motion.p>
+    <div className="section-container py-14 lg:py-20 border-t border-white/[0.06]">
+      <div className="text-center mb-12">
+        <span className="font-telemetry-badge text-[10px] text-primary-container uppercase tracking-widest">
+          ALL INCLUDED FREE
+        </span>
+        <h2 className="font-display text-headline-xl-mobile md:text-headline-xl font-bold mt-1 mb-3 text-primary">
+          Ankur&apos;s Showroom VIP Inclusions
+        </h2>
+        <p className="font-body-lg text-on-surface-variant max-w-2xl mx-auto">
+          White-glove hardware engineering included with every workstation and gaming rig.
+        </p>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-        {features.map((feature, index) => (
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+        {inclusions.map((item, index) => (
           <motion.div
-            key={feature.title}
-            className="glass p-8 rounded-2xl border border-border hover:border-primary-500/30 transition-all duration-500"
-            initial={{ opacity: 0, y: 30 }}
+            key={item.title}
+            className="bg-surface-container-low/80 backdrop-blur-xl p-6 rounded-xl border border-white/[0.08] hover:border-primary-container/40 transition-all"
+            initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: index * 0.1 }}
+            transition={{ duration: 0.4, delay: index * 0.08 }}
           >
-            <div className="w-14 h-14 rounded-xl flex items-center justify-center mb-6 shadow-lg">
-              <div className={`w-14 h-14 rounded-xl flex items-center justify-center bg-gradient-to-br ${feature.gradient}`}>
-                <feature.icon className="w-7 h-7 text-white" />
+            <div className="flex items-center justify-between mb-4">
+              <div className="w-11 h-11 rounded-lg bg-surface-container flex items-center justify-center border border-white/[0.06]">
+                <span className={`material-symbols-outlined text-[24px] ${item.accent}`}>
+                  {item.icon}
+                </span>
               </div>
+              <span className="telemetry-chip">{item.badge}</span>
             </div>
-            <h3 className="font-display text-heading-md font-bold mb-3 text-text-primary">
-              {feature.title}
+            <h3 className="font-headline-sm text-[17px] font-bold mb-2 text-primary">
+              {item.title}
             </h3>
-            <p className="text-body text-text-secondary leading-relaxed">
-              {feature.description}
+            <p className="font-body-sm text-on-surface-variant leading-relaxed">
+              {item.description}
             </p>
           </motion.div>
         ))}

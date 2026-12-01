@@ -1,18 +1,49 @@
-import type { ReactNode } from 'react';
+import React from 'react';
+import { classNames } from '@/utils/formatters';
 
-interface SectionProps {
-  children: ReactNode;
+export function SectionContainer({
+  children,
+  className,
+}: {
+  children: React.ReactNode;
   className?: string;
+}) {
+  return (
+    <div className={classNames('max-w-7xl mx-auto px-4 sm:px-6 lg:px-margin', className)}>
+      {children}
+    </div>
+  );
 }
 
-export function SectionContainer({ children, className = '' }: SectionProps) {
-  return <div className={`max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 ${className}`}>{children}</div>;
+export function SectionTitle({
+  children,
+  className,
+}: {
+  children: React.ReactNode;
+  className?: string;
+}) {
+  return (
+    <h2
+      className={classNames(
+        'font-display text-headline-xl-mobile md:text-headline-xl font-bold mb-2 text-primary tracking-tight',
+        className
+      )}
+    >
+      {children}
+    </h2>
+  );
 }
 
-export function SectionTitle({ children, className = '' }: SectionProps) {
-  return <h2 className={`font-display text-display-md font-bold mb-2 text-text-primary ${className}`}>{children}</h2>;
-}
-
-export function SectionSubtitle({ children, className = '' }: SectionProps) {
-  return <p className={`text-body-lg text-text-secondary mb-8 max-w-2xl ${className}`}>{children}</p>;
+export function SectionSubtitle({
+  children,
+  className,
+}: {
+  children: React.ReactNode;
+  className?: string;
+}) {
+  return (
+    <p className={classNames('font-body-lg text-body-lg text-on-surface-variant mb-8 max-w-2xl', className)}>
+      {children}
+    </p>
+  );
 }

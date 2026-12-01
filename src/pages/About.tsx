@@ -1,154 +1,108 @@
 import React from 'react';
-import { motion } from 'framer-motion';
-import { Heart, Target, Eye, Users, Shield, Award } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { Heart, Eye, Users, Shield, Award } from 'lucide-react';
 import { SectionContainer } from '@/components/common/Layout';
-import { SectionTitle } from '@/components/common/Layout';
-import { SectionSubtitle } from '@/components/common/Layout';
+import { COMPANY_INFO } from '@/utils/constants';
 
 export function About() {
   return (
     <SectionContainer>
-      {/* Hero */}
-      <div className="py-20 text-center max-w-4xl mx-auto">
-        <motion.h1
-          className="font-display text-display-lg font-bold mb-6"
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-        >
-          YOUR TRUSTED TECHNOLOGY DESTINATION
-        </motion.h1>
-        <motion.p
-          className="text-body-lg text-text-secondary"
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.2 }}
-        >
-          From the moment we opened our doors, ANKUR'S LAPTOP SHOWROOM has been passionate about
-          connecting people with the perfect technology to power their dreams.
-        </motion.p>
+      <div className="py-14 text-center max-w-4xl mx-auto">
+        <span className="font-telemetry-badge text-[10px] text-primary-container uppercase tracking-widest">
+          AUTHORIZED LUXURY SILICON RESELLER
+        </span>
+        <h1 className="font-display text-headline-xl-mobile md:text-display-hero font-bold mt-2 mb-5 text-primary">
+          Engineered for the <span className="gradient-text">Elite Enthusiast</span>
+        </h1>
+        <p className="font-body-lg text-on-surface-variant">
+          {COMPANY_INFO.description}
+        </p>
       </div>
 
-      {/* Brand Story */}
-      <div className="py-16">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-          <motion.div
-            className="relative rounded-3xl overflow-hidden aspect-[4/3]"
-            initial={{ opacity: 0, scale: 0.95 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
-          >
-            <img
-              src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=800&h=600&fit=crop"
-              alt="Our showroom"
-              className="w-full h-full object-cover"
-            />
-          </motion.div>
-          <div>
-            <h2 className="text-heading-lg font-bold mb-6 text-text-primary">
-              Our Brand Story
-            </h2>
-            <p className="text-body text-text-secondary leading-relaxed mb-6">
-              Founded in 2015, ANKUR'S LAPTOP SHOWROOM began with a simple mission: to make premium
-              technology accessible to everyone. What started as a small store with two laptops has
-              grown into a destination where technology enthusiasts, professionals, and families come
-              to discover the latest innovations.
-            </p>
-            <p className="text-body text-text-secondary leading-relaxed">
-              Today, we partner with the world's leading laptop manufacturers to bring you the most
-              powerful, creative, and productive machines available. Our team of tech experts works
-              tirelessly to ensure every customer leaves with the perfect laptop.
-            </p>
-          </div>
+      <div className="py-10 grid grid-cols-1 lg:grid-cols-2 gap-10 items-center border-t border-white/[0.06]">
+        <div className="relative rounded-xl overflow-hidden aspect-[4/3] border border-white/[0.08] bg-surface-container-lowest">
+          <img
+            src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=800&h=600&fit=crop"
+            alt="Ankur's Laptop Showroom Bengaluru"
+            className="w-full h-full object-cover opacity-85"
+          />
         </div>
-      </div>
-
-      {/* Mission & Vision */}
-      <div className="py-16">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          <motion.div
-            className="glass p-8 rounded-3xl border border-border"
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-          >
-            <div className="w-12 h-12 rounded-xl bg-primary-500/10 flex items-center justify-center mb-6">
-              <Heart className="w-6 h-6 text-primary-400" />
-            </div>
-            <h3 className="font-display text-heading-lg font-bold mb-3 text-text-primary">
-              Our Mission
-            </h3>
-            <p className="text-body text-text-secondary">
-              To make cutting-edge technology accessible, affordable, and enjoyable for every user.
-            </p>
-          </motion.div>
-          <motion.div
-            className="glass p-8 rounded-3xl border border-border"
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.1 }}
-          >
-            <div className="w-12 h-12 rounded-xl bg-secondary-500/10 flex items-center justify-center mb-6">
-              <Eye className="w-6 h-6 text-secondary-400" />
-            </div>
-            <h3 className="font-display text-heading-lg font-bold mb-3 text-text-primary">
-              Our Vision
-            </h3>
-            <p className="text-body text-text-secondary">
-              To be the most trusted destination for technology in India, setting the standard for
-              excellence in customer service.
-            </p>
-          </motion.div>
-        </div>
-      </div>
-
-      {/* Values */}
-      <div className="py-16">
-        <h2 className="font-display text-display-md font-bold text-center mb-12 text-text-primary">
-          WHAT WE STAND FOR
-        </h2>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {[
-            { icon: Users, title: 'Customer-First Approach', description: 'We put our customers at the center of every decision.' },
-            { icon: Shield, title: 'Quality Assurance', description: 'Rigorous testing ensures every laptop meets our standards.' },
-            { icon: Award, title: 'Excellence', description: 'We strive for excellence in products, service, and experience.' },
-          ].map((value, index) => (
-            <motion.div
-              key={value.title}
-              className="glass p-8 rounded-2xl border border-border text-center"
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: index * 0.1 }}
-            >
-              <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-primary-500 to-secondary-500 flex items-center justify-center mx-auto mb-6">
-                <value.icon className="w-8 h-8 text-white" />
-              </div>
-              <h3 className="font-display text-heading-md font-bold mb-2 text-text-primary">
-                {value.title}
-              </h3>
-              <p className="text-body text-text-secondary">{value.description}</p>
-            </motion.div>
-          ))}
-        </div>
-      </div>
-
-      {/* CTA */}
-      <div className="py-16 text-center">
-        <div className="glass p-12 rounded-3xl border border-border">
-          <h2 className="font-display text-heading-lg font-bold mb-4 text-text-primary">
-            VISIT OUR SHOWROOM
+        <div>
+          <span className="font-telemetry-badge text-[10px] text-secondary uppercase tracking-widest">
+            SILICON CORRIDOR • BENGALURU
+          </span>
+          <h2 className="font-display text-headline-lg font-bold mt-1 mb-4 text-primary">
+            Our Showroom Philosophy
           </h2>
-          <p className="text-body text-text-secondary mb-8 max-w-2xl mx-auto">
-            Experience the future of computing in person. Our experts are ready to help you find your perfect laptop.
+          <p className="font-body-md text-on-surface-variant leading-relaxed mb-4">
+            Every flagship laptop sold at Ankur&apos;s Laptop Showroom undergoes a 24°C chamber
+            thermal baseline test, optional Noctua NT-H2 or liquid metal verification, and complete
+            bloatware stripping before handover.
           </p>
-          <a href="https://maps.google.com/?q=123+Tech+Park+Sector+18+Gurugram" target="_blank" rel="noopener noreferrer" className="btn btn-primary">
-            Get Directions
-          </a>
+          <p className="font-body-md text-on-surface-variant leading-relaxed mb-6">
+            Whether you are pushing 175W TGP in competitive titles or grading 8K RAW timelines on a
+            Pantone-validated OLED panel, our telemetry arena lets you verify real numbers before
+            you commit.
+          </p>
+          <Link to="/compare" className="btn-primary">
+            Explore Silicon Comparison Arena
+          </Link>
         </div>
+      </div>
+
+      <div className="py-12 grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div className="bg-surface-container-low/80 border border-white/[0.08] p-7 rounded-xl">
+          <div className="w-11 h-11 rounded-lg bg-primary-container/15 flex items-center justify-center mb-4">
+            <Heart className="w-5 h-5 text-primary-container" />
+          </div>
+          <h3 className="font-headline-md font-bold mb-2 text-primary">Our Mission</h3>
+          <p className="font-body-md text-on-surface-variant">
+            Eliminate opaque marketing claims with transparent real-world TGP, acoustic, and color
+            telemetry for every buyer.
+          </p>
+        </div>
+        <div className="bg-surface-container-low/80 border border-white/[0.08] p-7 rounded-xl">
+          <div className="w-11 h-11 rounded-lg bg-secondary-container/30 flex items-center justify-center mb-4">
+            <Eye className="w-5 h-5 text-secondary" />
+          </div>
+          <h3 className="font-headline-md font-bold mb-2 text-primary">Our Vision</h3>
+          <p className="font-body-md text-on-surface-variant">
+            India&apos;s benchmark destination for custom-tuned mobile workstations and enthusiast rigs.
+          </p>
+        </div>
+      </div>
+
+      <div className="py-12 grid grid-cols-1 md:grid-cols-3 gap-6">
+        {[
+          {
+            icon: Users,
+            title: '1-on-1 Hardware Architects',
+            description: 'Direct consultation with engineers who stress-test every chassis.',
+          },
+          {
+            icon: Shield,
+            title: '48-Hr Priority Warranty',
+            description: 'Walk-in Bengaluru showroom bench turnaround and genuine OEM parts.',
+          },
+          {
+            icon: Award,
+            title: 'X-Rite & FLIR Certified',
+            description: 'Verified spectrophotometer color calibration and thermal imaging.',
+          },
+        ].map((val) => (
+          <div
+            key={val.title}
+            className="bg-surface-container-low/80 border border-white/[0.08] p-7 rounded-xl text-center"
+          >
+            <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-primary-container to-secondary-container p-[1px] mx-auto mb-4">
+              <div className="w-full h-full bg-surface-container-lowest rounded-xl flex items-center justify-center">
+                <val.icon className="w-6 h-6 text-primary-container" />
+              </div>
+            </div>
+            <h3 className="font-headline-sm font-bold mb-2 text-primary">{val.title}</h3>
+            <p className="font-body-sm text-on-surface-variant">{val.description}</p>
+          </div>
+        ))}
       </div>
     </SectionContainer>
   );
